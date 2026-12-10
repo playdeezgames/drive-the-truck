@@ -42,8 +42,9 @@ draws, and `memory.exports.qa_jump(metres_left)` moves the truck that far short 
 ## Release and safety rules (from the vault's `Home.md`)
 
 - Never `git push` or ship unless the user says so ("push" means `git push`; "ship" means itch.io).
-- GitHub Pages is required for this game (the vault's default), but there is no GitHub repo yet: creating
-  it, making it public and enabling Pages are the user's call. `tools/pages.sh` builds `docs/`.
+- GitHub Pages: the repo is public (https://github.com/playdeezgames/drive-the-truck) and Pages serves `main`
+  `/docs` at https://playdeezgames.github.io/drive-the-truck/ (since December 10, 2026). To update it, run
+  `tools/pages.sh`, commit `docs/`, and push only when the user says push.
 - itch.io: no page and no release booked. `tools/ship.sh` (TARGET `thegrumpygamedev/drive-the-truck:html`)
   and the `shippit.sh` wrapper push only with `--push`, only on the user's "ship", after `ship_today` in
   Coxswain.
