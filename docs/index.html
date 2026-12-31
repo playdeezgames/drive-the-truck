@@ -120,6 +120,10 @@
     ctx.stroke();
     if (dashed) ctx.setLineDash([]);
   };
+  const tilt = (angle) => {
+    ctx.setTransform(zoom, 0, 0, zoom, 0, 0);
+    if (angle) { ctx.translate(W / 2, 92); ctx.rotate(angle); ctx.translate(-W / 2, -92); }
+  };
   const line = (x1, y1, x2, y2, rgb) => {
     ctx.strokeStyle = css(rgb); ctx.lineWidth = 0.6;
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
@@ -133,6 +137,8 @@
     { wave: "sawtooth", notes: [[220, 0.5]], gain: 0.05, chord: 277 },              // Horn
     { noise: 0.9, filter: 2400, gain: 0.25 },                                       // Hiss (air brakes)
     { wave: "sine", notes: [[523, 0.12], [659, 0.12], [784, 0.3]], gain: 0.08 },    // Chime (delivered)
+    { wave: "square", notes: [[1050, 0.35]], gain: 0.02 },                          // Beep (backing up)
+    { noise: 0.35, filter: 160, gain: 0.9 },                                        // Bump (the dock)
   ];
   let audio = null;
   const unlock = () => {
@@ -216,7 +222,7 @@
     if (!e.repeat || cmd <= SLOWER) send(cmd); // held Up/Down keep stepping the cruise speed
   });
   // Touch or click: left quarter changes to the left lane, right quarter to the right, the middle's top
-  // half is faster, its bottom half slower; a tap on the title or the delivery card is the action.
+  // half is faster, its bottom half slower (or, at the dock, back); a tap on the title or the delivery card is the action.
   cv.addEventListener("pointerdown", (e) => {
     e.preventDefault();
     const r = cv.getBoundingClientRect();
@@ -252,6 +258,9 @@
       clear_screen: (rgb) => { ctx.fillStyle = css(rgb); ctx.fillRect(0, 0, W, H); },
       poly,
       line,
+      tilt,
+      clip: (x, y, w, h) => { ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); },
+      unclip: () => ctx.restore(),
       play_sound: (id) => playSound(id),
       remote_mode: () => REMOTE,
       engine: (level) => engine(level),

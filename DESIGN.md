@@ -30,3 +30,25 @@
   hidden or closed. A restored trip starts parked (cruise off) at the saved mile.
 - Sounds: an engine drone that follows the speed, a click for the cruise setting, the turn signal, horn,
   hiss, chime. No music.
+
+## The user's findings (December 31, 2026)
+
+"it needs a suspension, but not as bouncy as the one in drive the car the wrong way", "the mile signs look weird", "the
+overpasses don't have any way for a supposed car to drive onto or off of them", and "when arriving at the destination, an
+actual truck has to back in to the dock, and this game should do that". What was done; the details are provisional:
+
+- **Suspension:** the cab rides on firm springs (damping 0.6 against the car's 0.28), so a knock is over in about one sway.
+  It moves with an uneven surface, squats and dives a little, and leans in bends and lane changes. No bumps or thumps.
+- **Lane changes** ease in and out (about four seconds), and a stopped truck no longer slides sideways.
+- **Mile signs:** an upright panel on a post, MILE over the number, painted on the panel so it grows as it nears. The dock
+  signs and the warehouse are lettered the same way.
+- **Overpasses:** the crossing road comes up a long bank on one side and goes down one on the other, with a rail, to a road
+  at ground level. It does not join the highway: there are no slip roads.
+- **Backing in** (replaces the automatic stop at the dock): the road ends in a flat, fenced yard with the warehouse on the
+  left, nine doors, the truck's in the middle with yellow lines. In the last 350 m the truck keeps right. It walks through
+  the yard, rolls past its door, swings right and stops: that is mile 400. Two door mirrors come up, and Down (S) backs it
+  in at 1 to 3 mph; Up slows or stops it. It steers itself, as it does on the road, eases onto the bumpers, and the card
+  comes up. A beeper sounds while it rolls. It waits at the stop for as long as the player does; a save there comes back
+  there.
+- The path is a real one: the tractor's wheels and the trailer behind them roll without slipping. The way in is the way a
+  truck would drive out, run backwards.
