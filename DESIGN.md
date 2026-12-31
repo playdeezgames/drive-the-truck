@@ -52,3 +52,5 @@ actual truck has to back in to the dock, and this game should do that". What was
   there.
 - The path is a real one: the tractor's wheels and the trailer behind them roll without slipping. The way in is the way a
   truck would drive out, run backwards.
+- **No rear view mirror** (the user, the same day): "a rear view mirror in a truck is useless because there is a shipping
+  container behind the cab." The one in the middle of the windscreen is gone; the door mirrors at the dock stay.

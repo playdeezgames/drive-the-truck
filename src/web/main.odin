@@ -659,13 +659,11 @@ draw_scene :: proc() {
 
 draw_cab :: proc() {
 	g := &state
-	// Windscreen pillars, the mirror and the dashboard.
+	// Windscreen pillars and the dashboard. No mirror in the middle: the trailer would fill it.
 	pillar_l := [8]f32{0, 0, 12, 0, 0, 120, 0, 120}
 	pillar_r := [8]f32{W, 0, W - 12, 0, W, 120, W, 120}
 	poly(&pillar_l[0], 4, BG, 1, CAB_LINE, false)
 	poly(&pillar_r[0], 4, BG, 1, CAB_LINE, false)
-	mirror := [8]f32{W / 2 - 26, 4, W / 2 + 26, 4, W / 2 + 24, 14, W / 2 - 24, 14}
-	poly(&mirror[0], 4, BG, 1, CAB_LINE, false)
 	dash := [10]f32{-2, H + 2, -2, DASH_TOP + 6, 40, DASH_TOP, W + 2, DASH_TOP, W + 2, H + 2}
 	poly(&dash[0], 5, BG, 1, CAB_LINE, false)
 
